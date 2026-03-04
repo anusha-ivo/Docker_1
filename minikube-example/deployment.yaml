@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minikube-example-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minikube-example
+  template:
+    metadata:
+      labels:
+        app: minikube-example
+    spec:
+      containers:
+        - name: minikube-example-container
+          image: my-mimikube
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
